@@ -1,4 +1,4 @@
--- Esquema de Base de Datos para FoodsFit
+-- Esquema de Base de Datos para FoodFitFor
 
 -- 1. TABLA DE PERFILES (Profiles)
 create table public.profiles (

@@ -45,7 +45,7 @@ export default function App() {
         color: '#fff'
       }}>
         <Loader className="animate-spin" size={40} style={{ color: 'var(--primary)' }} />
-        <p style={{ color: 'var(--text-muted)', fontWeight: '500' }}>Cargando FoodsFit...</p>
+        <p style={{ color: 'var(--text-muted)', fontWeight: '500' }}>Cargando FoodFitFor...</p>
       </div>
     )
   }
@@ -70,7 +70,7 @@ export default function App() {
           }}>
             <Flame size={24} color="#fff" />
           </div>
-          <h1 className="logo-text">FoodsFit</h1>
+          <h1 className="logo-text">FoodFitFor</h1>
         </div>
 
         <div className="user-info">

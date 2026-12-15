@@ -1,6 +1,6 @@
 ANTEPROYECTO DEL PROYECTO INTERMODULAR (ASIR)
 
-FOODSFIT: INFRAESTRUCTURA DE SERVICIOS Y PLATAFORMA PÚBLICA PARA EL SEGUIMIENTO NUTRICIONAL Y GESTIÓN COLABORATIVA DE RECETAS
+FoodFitFor: INFRAESTRUCTURA DE SERVICIOS Y PLATAFORMA PÚBLICA PARA EL SEGUIMIENTO NUTRICIONAL Y GESTIÓN COLABORATIVA DE RECETAS
 
 Ciclo Formativo: Administración de Sistemas Informáticos en Red (ASIR - 2º Curso)
 Proyecto: Proyecto Intermodular (Fin de Grado)
@@ -38,7 +38,7 @@ El seguimiento de la alimentación y del peso corporal es un hábito clave para 
 - Fricción y tedio en el registro: Registrar alimentos de forma individual plato por plato desmotiva al usuario. Además, las plataformas convencionales no facilitan una biblioteca comunitaria donde se puedan tomar recetas de otros y adaptarlas en porciones personales antes de guardarlas.
 
 1.2. Solución tecnológica propuesta: plataforma pública de libre acceso
-A partir de la base y el prototipo funcional de FoodsFit, el proyecto plantea evolucionar la aplicación y diseñar e implementar una infraestructura completa de servicios en red, abierta, segura y de uso libre para la comunidad:
+A partir de la base y el prototipo funcional de FoodFitFor, el proyecto plantea evolucionar la aplicación y diseñar e implementar una infraestructura completa de servicios en red, abierta, segura y de uso libre para la comunidad:
 - Servicio público y accesible: Una plataforma web progresiva (PWA) donde cualquier persona puede crearse una cuenta de forma gratuita para llevar su diario de comidas y la gráfica de evolución de su peso.
 - Biblioteca colaborativa con edición en borrador: Los usuarios pueden publicar recetas en un catálogo público. Cualquier otro usuario puede importarlas a su biblioteca privada en modo "borrador", ajustar las cantidades y raciones a su meta calórica y añadirlas a su diario con un solo clic.
 - Infraestructura soberana y auto-administrada: Demostrar que un servicio web público puede mantenerse de forma eficiente y segura bajo administración propia (servidores Linux, contenedores Docker, proxy Nginx, base de datos relacional y servicios en la nube con AWS), garantizando la privacidad de los usuarios según el RGPD.
@@ -106,7 +106,7 @@ El anteproyecto abarca todos los módulos del curso formativo:
 
 3.2. Topología de red, proxy inverso y servicios esenciales
 - Tráfico web exclusivamente mediante HTTPS (puerto 443/TCP).
-- Nginx actúa como puerta de entrada: sirve los ficheros estáticos de la aplicación FoodsFit y redirige internamente las peticiones hacia la API y la base de datos PostgreSQL, la cual permanece oculta a la red pública en una subred interna privada de Docker.
+- Nginx actúa como puerta de entrada: sirve los ficheros estáticos de la aplicación FoodFitFor y redirige internamente las peticiones hacia la API y la base de datos PostgreSQL, la cual permanece oculta a la red pública en una subred interna privada de Docker.
 
 Esquema de flujo de red:
 [ Usuarios en Internet ]
@@ -157,7 +157,7 @@ El desarrollo se organiza en hitos a lo largo del curso lectivo hacia la defensa
   * Entregable: Servidor Linux bastionado y operativo.
 
 - Hito 3 (Semanas 6 - 9): Servicios Web y DB
-  * Dockerización de FoodsFit, despliegue de PostgreSQL y Nginx con SSL.
+  * Dockerización de FoodFitFor, despliegue de PostgreSQL y Nginx con SSL.
   * Entregable: Plataforma accesible por HTTPS.
 
 - Hito 4 (Semanas 10 - 12): Seguridad y Cloud
@@ -203,6 +203,6 @@ El coste de puesta en marcha del proyecto a nivel de equipamiento y servicios de
 7. CONCLUSIÓN
 ================================================================================
 
-El anteproyecto de FoodsFit reúne los requisitos indispensables de un Proyecto de Fin de Grado en ASIR: parte de una aplicación con un fin social y comunitario útil, y la rodea de una arquitectura de sistemas completa y profesional.
+El anteproyecto de FoodFitFor reúne los requisitos indispensables de un Proyecto de Fin de Grado en ASIR: parte de una aplicación con un fin social y comunitario útil, y la rodea de una arquitectura de sistemas completa y profesional.
 
 Permite demostrar competencias avanzadas en administración de sistemas operativos Linux, orquestación con contenedores Docker, gestión de bases de datos relacionales PostgreSQL, securización perimetral, integración con servicios en la nube de AWS y comunicación técnica en inglés. El planteamiento es realista, viable en plazos y costes, y sienta una base sólida para su desarrollo durante el curso.

@@ -1,6 +1,6 @@
-# FoodsFit - Documentación del Proyecto para IA
+# FoodFitFor - Documentación del Proyecto para IA
 
-Este documento sirve como guía detallada para que una IA construya la aplicación web **FoodsFit**.
+Este documento sirve como guía detallada para que una IA construya la aplicación web **FoodFitFor**.
 
 ## Tecnologías Requeridas
 *   **Frontend**: React (Vite o Next.js recomendado), HTML, CSS (o TailwindCSS si se prefiere).

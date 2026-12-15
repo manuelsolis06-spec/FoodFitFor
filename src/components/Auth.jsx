@@ -66,7 +66,7 @@ export default function Auth() {
             WebkitTextFillColor: 'transparent',
             marginBottom: '0.5rem'
           }}>
-            FoodsFit
+            FoodFitFor
           </h2>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>
             {isSignUp ? 'Crea tu cuenta personal' : 'Inicia sesión en tu espacio personal'}

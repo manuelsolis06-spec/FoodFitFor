@@ -10,7 +10,7 @@ const INITIAL_COMMUNITY_RECIPES = [
   {
     id: 'preset-1',
     title: 'Macarrones con Atún y Tomate Casero',
-    author_name: 'Manuel (FoodsFit)',
+    author_name: 'Manuel (FoodFitFor)',
     description: 'El clásico almuerzo rápido, saciante y alto en proteínas para días de estudio o entrenamiento.',
     prep_time: '15 min',
     image_url: 'https://images.unsplash.com/photo-1621996346565-e3d5d6281699?auto=format&fit=crop&w=800&q=80',
@@ -131,13 +131,23 @@ export default function RecipesBlog() {
     }
   }
 
-  const loadSavedIds = () => {
+  const readStoredList = (key, legacyKey) => {
     try {
-      const saved = JSON.parse(localStorage.getItem('foodsfit_saved_recipes') || '[]')
-      setSavedRecipeIds(saved)
-    } catch (e) {
-      setSavedRecipeIds([])
+      const current = localStorage.getItem(key)
+      if (current !== null) return JSON.parse(current)
+      const legacy = localStorage.getItem(legacyKey)
+      if (legacy !== null) {
+        localStorage.setItem(key, legacy)
+        return JSON.parse(legacy)
+      }
+    } catch {
+      return []
     }
+    return []
+  }
+
+  const loadSavedIds = () => {
+    setSavedRecipeIds(readStoredList('foodfitfor_saved_recipes', 'foodsfit_saved_recipes'))
   }
 
   const toggleSaveRecipe = (recipeId) => {
@@ -148,15 +158,15 @@ export default function RecipesBlog() {
       updated = [...savedRecipeIds, recipeId]
     }
     setSavedRecipeIds(updated)
-    localStorage.setItem('foodsfit_saved_recipes', JSON.stringify(updated))
+    localStorage.setItem('foodfitfor_saved_recipes', JSON.stringify(updated))
   }
 
   const loadRecipes = () => {
     setLoading(true)
     try {
-      const userCustomRecipes = JSON.parse(localStorage.getItem('foodsfit_community_recipes') || '[]')
+      const userCustomRecipes = readStoredList('foodfitfor_community_recipes', 'foodsfit_community_recipes')
       setRecipes([...userCustomRecipes, ...INITIAL_COMMUNITY_RECIPES])
-    } catch (err) {
+    } catch {
       setRecipes(INITIAL_COMMUNITY_RECIPES)
     } finally {
       setLoading(false)
@@ -307,7 +317,7 @@ export default function RecipesBlog() {
       id: 'custom-' + Date.now(),
       title: newTitle.trim(),
       author_name: 'Tú (Comunidad)',
-      description: newDescription.trim() || 'Receta creada por usuario de la comunidad FoodsFit.',
+      description: newDescription.trim() || 'Receta creada por usuario de la comunidad FoodFitFor.',
       prep_time: newPrepTime.trim() || '15 min',
       image_url: newImageUrl.trim() || 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=800&q=80',
       ingredients: validIngredients.map(ing => ({
@@ -318,9 +328,9 @@ export default function RecipesBlog() {
       steps: validSteps
     }
 
-    const existing = JSON.parse(localStorage.getItem('foodsfit_community_recipes') || '[]')
+    const existing = readStoredList('foodfitfor_community_recipes', 'foodsfit_community_recipes')
     const updated = [createdRecipe, ...existing]
-    localStorage.setItem('foodsfit_community_recipes', JSON.stringify(updated))
+    localStorage.setItem('foodfitfor_community_recipes', JSON.stringify(updated))
 
     setRecipes([createdRecipe, ...recipes])
     setShowCreateModal(false)
